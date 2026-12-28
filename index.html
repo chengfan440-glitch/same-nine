@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Same Nine — a 60-second interactive lesson in conditional probability. Same nine emails. Two completely different probabilities.">
+<title>Same Nine — A 60-Second Lesson in Conditional Probability</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">ConstructEd 2026 &middot; Interactive Math Microlesson</p>
+  <h1>Same Nine</h1>
+  <p class="tagline">Same nine emails. Two completely different probabilities.</p>
+  <p class="intro">No sign-up. No formulas up front. Just one question, one thousand squares,
+  and sixty seconds of your attention.</p>
+</header>
+
+<main>
+  <!-- Step 1: Intuition question -->
+  <section id="quiz" class="card" aria-labelledby="quiz-title">
+    <p class="step">Step 1 &middot; Trust your gut</p>
+    <h2 id="quiz-title">The spam filter puzzle</h2>
+    <div class="scenario">
+      <p>Your inbox receives <strong>1,000 emails</strong>. Only <strong>10</strong> of them are spam.</p>
+      <p>A filter catches <strong>90%</strong> of all spam &mdash; but it also flags <strong>10%</strong> of legitimate emails by mistake.</p>
+      <p class="question">If an email is <strong>flagged</strong>, what is the probability it is actually spam?</p>
+    </div>
+    <div class="options" role="group" aria-label="Possible answers">
+      <button type="button" class="option" data-value="1">1%</button>
+      <button type="button" class="option" data-value="8.3">8.3%</button>
+      <button type="button" class="option" data-value="50">50%</button>
+      <button type="button" class="option" data-value="90">90%</button>
+    </div>
+    <p class="hint" id="quiz-hint">Pick one &mdash; there is no penalty for being wrong. Most people are.</p>
+    <div class="feedback" id="quiz-feedback" hidden></div>
+    <button type="button" class="btn btn-primary" id="quiz-reveal" hidden>See why &darr;</button>
+  </section>
+
+  <!-- Step 2: The 1000-square reveal -->
+  <section id="matrix" class="card" aria-labelledby="matrix-title" hidden>
+    <p class="step">Step 2 &middot; Count, don&rsquo;t guess</p>
+    <h2 id="matrix-title">One thousand emails, four groups</h2>
+    <p>Every square below is one email. The groups are:</p>
+    <ul class="legend" id="legend">
+      <li><span class="swatch sw-tp" aria-hidden="true"></span><strong>9</strong> spam, correctly flagged <span class="code">&mdash; TP</span></li>
+      <li><span class="swatch sw-fn" aria-hidden="true"></span><strong>1</strong> spam, missed <span class="code">&mdash; FN</span></li>
+      <li><span class="swatch sw-fp" aria-hidden="true"></span><strong>99</strong> legitimate, wrongly flagged <span class="code">&mdash; FP</span></li>
+      <li><span class="swatch sw-tn" aria-hidden="true"></span><strong>891</strong> legitimate, correctly passed <span class="code">&mdash; TN</span></li>
+    </ul>
+
+    <div class="perspective" role="group" aria-label="Choose a perspective">
+      <button type="button" class="btn btn-toggle is-active" id="view-spam">Of all <strong>spam</strong> emails</button>
+      <button type="button" class="btn btn-toggle" id="view-flagged">Of all <strong>flagged</strong> emails</button>
+    </div>
+
+    <p class="big-number" id="perspective-result" aria-live="polite">
+      <span class="fraction">9 / 10</span> = <span class="pct">90%</span>
+    </p>
+    <p class="perspective-note" id="perspective-note">
+      Out of the 10 spam emails, the filter caught 9. That is the filter&rsquo;s catch rate.
+    </p>
+
+    <div class="grid" id="grid" role="img"
+         aria-label="Grid of 1000 squares: 9 correctly flagged spam, 1 missed spam, 99 wrongly flagged legitimate emails, 891 correctly passed legitimate emails."></div>
+    <p class="grid-caption" id="grid-caption">Highlighted: all 10 spam emails. 9 of them were flagged.</p>
+
+    <p class="takeaway">Same nine emails. Different denominators. Different answers.</p>
+    <p>The filter really does catch 90% of spam. But when it raises a flag, the flag is
+       usually wrong &mdash; because legitimate emails outnumber spam 99 to 1, so even a
+       small 10% mistake rate produces 99 false alarms against only 9 real catches.</p>
+  </section>
+
+  <!-- Step 3: Experiment -->
+  <section id="lab" class="card" aria-labelledby="lab-title" hidden>
+    <p class="step">Step 3 &middot; Try it yourself</p>
+    <h2 id="lab-title">What if spam were more common?</h2>
+    <p>Same filter. Same 90% catch rate, same 10% false-alarm rate. Only the share of
+       spam in your inbox changes. Watch the answer move.</p>
+    <div class="preset-row" role="group" aria-label="Share of spam in the inbox">
+      <button type="button" class="btn btn-preset" data-rate="1">1% spam</button>
+      <button type="button" class="btn btn-preset" data-rate="5">5% spam</button>
+      <button type="button" class="btn btn-preset" data-rate="10">10% spam</button>
+      <button type="button" class="btn btn-preset" data-rate="20">20% spam</button>
+      <button type="button" class="btn btn-preset" data-rate="50">50% spam</button>
+    </div>
+    <p class="big-number" aria-live="polite">
+      <span class="fraction" id="lab-fraction">9 / 108</span> = <span class="pct" id="lab-pct">8.3%</span>
+    </p>
+    <p id="lab-note">With 1% spam: 9 real catches among 108 flagged emails.</p>
+    <div class="grid grid-lab" id="lab-grid" role="img"
+         aria-label="Grid of 1000 squares for the current spam share."></div>
+    <table class="counts">
+      <caption>Where the 1,000 emails go (<span id="lab-rate-label">1% spam</span>)</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col">Count</th></tr></thead>
+      <tbody>
+        <tr><td>Spam, correctly flagged</td><td id="c-tp">9</td></tr>
+        <tr><td>Spam, missed</td><td id="c-fn">1</td></tr>
+        <tr><td>Legitimate, wrongly flagged</td><td id="c-fp">99</td></tr>
+        <tr><td>Legitimate, correctly passed</td><td id="c-tn">891</td></tr>
+        <tr class="total"><td>Total flagged</td><td id="c-flagged">108</td></tr>
+      </tbody>
+    </table>
+    <p class="takeaway">The filter never changed. The base rate did &mdash; and the answer followed it.</p>
+  </section>
+
+  <!-- Step 4: Transfer quiz -->
+  <section id="transfer" class="card" aria-labelledby="transfer-title" hidden>
+    <p class="step">Step 4 &middot; Prove it transferred</p>
+    <h2 id="transfer-title">New scene, same trap</h2>
+    <div class="scenario">
+      <p>A factory checks <strong>1,000 parts</strong>. Only <strong>5%</strong> are defective.</p>
+      <p>A scanner catches <strong>90%</strong> of defective parts &mdash; but it also flags
+         <strong>10%</strong> of good parts by mistake.</p>
+      <p class="question">If a part is <strong>flagged</strong>, what is the probability it is actually defective?</p>
+    </div>
+    <div class="options" role="group" aria-label="Possible answers">
+      <button type="button" class="option" data-value="90">90%</button>
+      <button type="button" class="option" data-value="32.1">32.1%</button>
+      <button type="button" class="option" data-value="5">5%</button>
+      <button type="button" class="option" data-value="45">45%</button>
+    </div>
+    <p class="hint" id="transfer-hint">Same structure, new numbers. Pick the denominator first.</p>
+    <div class="feedback" id="transfer-feedback" hidden></div>
+    <div id="transfer-done" hidden>
+      <p class="takeaway">You didn&rsquo;t memorize an answer. You learned to pick the denominator.</p>
+      <p>45 real defects among 140 flagged parts: 45 / 140 = 32.1%. The scanner&rsquo;s 90%
+         catch rate is a different question &mdash; and now you can tell them apart.</p>
+      <button type="button" class="btn btn-primary" id="restart">Experience it again &#8635;</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Same Nine</strong> &mdash; a 60-second interactive lesson in conditional probability.
+     Built with plain HTML, CSS and JavaScript. No accounts, no tracking, no external dependencies.
+     All 1,000 emails are fictional; the arithmetic is real.</p>
+  <p><a href="https://github.com/chengfan440-glitch/same-nine">Source code on GitHub</a></p>
+</footer>
+
+<script src="probability.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
