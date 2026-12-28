@@ -58,7 +58,7 @@ fonts or images; all resources use relative paths, so the site works identically
 from a local file or from a GitHub Pages subdirectory.
 
 Categories are never carried by colour alone: each group also has its own fill
-pattern (solid teal, striped gold, solid orange, pale grey) and a text label.
+pattern (solid teal, striped dark amber, solid orange, pale grey) and a text label.
 
 ## Project
 

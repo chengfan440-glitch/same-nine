@@ -146,8 +146,8 @@ h2 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
 }
 .sw-tp { background: var(--teal); }
 .sw-fn {
-  background: repeating-linear-gradient(45deg, var(--gold) 0 3px, #fff 3px 6px);
-  border-color: var(--gold);
+  background: repeating-linear-gradient(45deg, #92400e 0 3px, #fff7ed 3px 6px);
+  border-color: #92400e;
 }
 .sw-fp { background: var(--orange); }
 .sw-tn { background: #e8e2d4; border-color: #b9ac93; }
@@ -180,9 +180,12 @@ h2 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
 }
 .cell.tp { background: var(--teal); border-color: var(--teal); }
 .cell.fn {
-  background: repeating-linear-gradient(45deg, var(--gold) 0 2px, #fff 2px 4px);
-  border-color: var(--gold);
+  background: repeating-linear-gradient(45deg, #92400e 0 3px, #fff7ed 3px 6px);
+  border: 2px solid #92400e;
 }
+/* The missed-spam square must stay findable even when dimmed: in the
+ * "of all flagged" view it is one square among 99 orange ones. */
+.cell.fn.dim { opacity: 0.65; }
 .cell.fp { background: var(--orange); border-color: var(--orange); }
 .cell.dim { opacity: 0.14; }
 .grid-caption { color: var(--muted); font-size: 15px; margin: 4px 0 0; }

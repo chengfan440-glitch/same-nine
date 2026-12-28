@@ -69,13 +69,17 @@ document.querySelectorAll('#quiz .option').forEach(function (btn) {
     box.hidden = false;
     $('quiz-hint').hidden = true;
     $('quiz-reveal').hidden = false;
-    $('quiz-reveal').addEventListener('click', function () {
-      $('matrix').hidden = false;
-      $('matrix').scrollIntoView({ behavior: 'smooth' });
-      renderGrid($('grid'), PRESETS[1], ['tp', 'fn']);
-    }, { once: true });
   });
 });
+
+/* Reveal Step 2. Registered once at init (not inside the answer handler),
+ * so restarting the lesson never stacks duplicate listeners. */
+function revealMatrix() {
+  $('matrix').hidden = false;
+  setPerspective('spam');
+  $('matrix').scrollIntoView({ behavior: 'smooth' });
+}
+$('quiz-reveal').addEventListener('click', revealMatrix);
 
 /* ---------- Step 2: perspective toggle ---------- */
 function setPerspective(which) {
@@ -194,7 +198,42 @@ document.querySelectorAll('#transfer .option').forEach(function (btn) {
   });
 });
 
-$('restart').addEventListener('click', function () {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+/* Restart the lesson: reset every piece of state, then scroll to Step 1.
+ * Sections stay visible (the matrix observer already disconnected after the
+ * first run); what resets is the answers, the views and the feedback. */
+function resetLesson() {
+  /* Step 1: un-answer the quiz. */
+  quizAnswered = false;
+  document.querySelectorAll('#quiz .option').forEach(function (b) {
+    b.disabled = false;
+    b.classList.remove('is-correct', 'is-wrong', 'is-selected');
+  });
+  var qbox = $('quiz-feedback');
+  qbox.innerHTML = '';
+  qbox.classList.remove('wrong');
+  qbox.hidden = true;
+  $('quiz-hint').hidden = false;
+  $('quiz-reveal').hidden = true;
+
+  /* Step 2: back to the default "of all spam" view. */
+  setPerspective('spam');
+
+  /* Step 3: back to the default 1% preset. */
+  setRate(1);
+
+  /* Step 4: un-answer the transfer quiz. */
+  transferAnswered = false;
+  document.querySelectorAll('#transfer .option').forEach(function (b) {
+    b.disabled = false;
+    b.classList.remove('is-correct', 'is-wrong', 'is-selected');
+  });
+  var tbox = $('transfer-feedback');
+  tbox.innerHTML = '';
+  tbox.classList.remove('wrong');
+  tbox.hidden = true;
+  $('transfer-hint').hidden = false;
+  $('transfer-done').hidden = true;
+
   $('quiz').scrollIntoView({ behavior: 'smooth' });
-});
+}
+$('restart').addEventListener('click', resetLesson);
